@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Portal de teste</title></head>
+<body>
+  <input name="busca" id="busca">
+  <button id="buscar" type="button">Buscar</button>
+  <div id="resultado">
+    <a class="boleto" data-codigo="A1" href="boleto_fixture.pdf" download="boleto_A1.pdf" style="display:none">Boleto A1</a>
+  </div>
+  <script>
+    document.getElementById("buscar").addEventListener("click", function () {
+      var codigo = document.getElementById("busca").value;
+      var link = document.querySelector("a.boleto[data-codigo='" + codigo + "']");
+      if (link) { link.style.display = "inline"; }
+    });
+  </script>
+</body>
+</html>

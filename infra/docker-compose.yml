@@ -1,0 +1,21 @@
+services:
+  rpa:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    env_file: .env
+    environment:
+      - PLANILHA_CLIENTES=/app/data/clientes.csv
+      - PASTA_SAIDA=/app/saida
+      - HEADLESS=true
+    volumes:
+      - ../data:/app/data:ro
+      - ../saida:/app/saida
+    restart: "no"
+
+  test:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    command: ["pytest", "-q", "tests"]
+    profiles: ["test"]
